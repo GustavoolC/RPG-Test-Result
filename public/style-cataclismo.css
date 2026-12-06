@@ -17,6 +17,10 @@
     src: url(fonts/Avara-BoldItalic.otf);
 }
 @font-face {
+    font-family: "utopic";
+    src: url(fonts/saira.ttf);
+}
+@font-face {
     font-family: "apocalipsis";
     src: url(fonts/Higher\ Jump.ttf);
 }
@@ -61,6 +65,19 @@ body{
     appearance: none;
     font-weight:600;
     transition: 150ms ease;
+}
+
+#natal-infinito {
+    font-family: "times new roman", Times, serif;
+    background-color: rgb(20, 20, 20);
+    color: #5eecff;
+}
+
+#sinfonia-4 {
+    font-family: "utopic";
+    font-weight: bold;
+    background-color: rgb(0, 50, 107);
+    color: #00ff1a;
 }
 
 #sinfonia-3 {

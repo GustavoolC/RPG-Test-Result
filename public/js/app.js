@@ -1,8 +1,10 @@
 let personagemEscolhido = document.getElementById("personagens-escolha");
 let vantagens;
+let old = false;
+let periciasSecretas;
 let temaSelector = document.getElementById("tema-escolha");
 let noturno = "true";
-let tema = "sinfonia-4";
+let tema = "natal-infinito";
 let rolador = document.getElementById("rolador");
 let boxRoll = document.getElementById("testeroll");
 let periciaEscolhida = document.getElementById("testeroll__pericia");
@@ -37,18 +39,48 @@ let codigo12descoberto = false;
 let codigo13descoberto = false;
 let codigo14descoberto = false;
 
-let perfilEscolha = "caleb";
-    ficha = cdg("☹✇∹☹∞∹☾∞∹☾∞∹✇∹☾∞∹☾∞∹☾∞∹☾∞∹✇∹☾∞∹♫☾∹☾∞∹✇∹✇∹✇∹✇∹✇∹✇∹☾∞∹☹∞∹☹∞∹☹∞∹∞∹∞∹∞∹☾∞").split(",");
-    vantagens = cdg("✇∹♫∹♫∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹♫∹✇∹∞∹∞∹∞∹∞").split(",");
+let perfilEscolha = "zadiel";
+    ficha = cdg("☹★∹☾★∹☭☀∹η★∹η★∹☭♫∹✇∞∹✇∞∹✇∞∹✇∞∹☭∹✇∞∹♫∞∹✇∞∹♫∞∹η☭∹♫∞∹♫∞∹♫☭∹★∞∹∞∹η☭∹∞∹∞∹η★∹✇∞∹∞∹∞∹η★∹★★∹η★").split(",");
+    vantagens = cdg("♫∹∞∹∞∹☀∹☀∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹☀∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹☀").split(",");
+    periciasSecretas = ["en","mp","mi"];
     entidade = false;
+    old = false;
+    atualizarPerfil();
     verificarVantagens();
 
 function atualizarPerfil() {
     let perfilImagem = document.getElementById("perfil");
     perfilEscolha = document.getElementById("personagens-escolha").value;
 
-    if (tema == "cosmo" || tema == "secreto-1" || tema == "apocalipse" || tema == "sinfonia-3" || tema == "sinfonia-4") {
-        if (perfilEscolha == "caleb") {
+    if (tema == "cosmo" || tema == "secreto-1" || tema == "apocalipse" || tema == "sinfonia-3" || tema == "sinfonia-4" || tema == "natal-infinito") {
+        if (perfilEscolha == "zadiel") {
+            perfilImagem.setAttribute("src","assets/ZadielPerfil.png");
+            perfilImagem.setAttribute("alt","Ícone do Zadiel");
+        } else if (perfilEscolha == "tamiel") {
+            perfilImagem.setAttribute("src","assets/TamielPerfil.png");
+            perfilImagem.setAttribute("alt","Ícone da Tamiel");
+        } else if (perfilEscolha == "artrodea") {
+            perfilImagem.setAttribute("src","assets/ArtrodeaPerfil.png");
+            perfilImagem.setAttribute("alt","Ícone do Artrodea");
+        } else if (perfilEscolha == "frosted") {
+            perfilImagem.setAttribute("src","assets/FrostedPerfil.png");
+            perfilImagem.setAttribute("alt","Ícone do Frosted");
+        } else if (perfilEscolha == "veneficus") {
+            perfilImagem.setAttribute("src","assets/VeneficusPerfil.png");
+            perfilImagem.setAttribute("alt","Ícone do Veneficus");
+        } else if (perfilEscolha == "pignelson") {
+            perfilImagem.setAttribute("src","assets/PignelsonPerfil.png");
+            perfilImagem.setAttribute("alt","Ícone do Pignelson");
+        } else if (perfilEscolha == "srwhuaity") {
+            perfilImagem.setAttribute("src","assets/SrWhuaityPerfil.png");
+            perfilImagem.setAttribute("alt","Ícone do Sr. Whuaity");
+        } else if (perfilEscolha == "pontobelo") {
+            perfilImagem.setAttribute("src","assets/PontobeloPerfil.png");
+            perfilImagem.setAttribute("alt","Ícone do Pontóbelo");
+        } else if (perfilEscolha == "vaelith") {
+            perfilImagem.setAttribute("src","assets/VaelithPerfil.png");
+            perfilImagem.setAttribute("alt","Ícone do Vaelith");
+        } else if (perfilEscolha == "caleb") {
             perfilImagem.setAttribute("src","assets/CalebPerfil.png")
             perfilImagem.setAttribute("alt","Ícone do Caleb")
         } else if (perfilEscolha == "kasyade") {
@@ -123,12 +155,6 @@ function atualizarPerfil() {
         } else if (perfilEscolha == "personagem-secreto-11") {
             perfilImagem.setAttribute("src",cdg("QPPEJP/pALEKjEWIlEKBTX.LZR"));
             perfilImagem.setAttribute("alt",cdg("WIZE NI pALEK jEWI"));
-        } else if (perfilEscolha == "zadiel") {
-            perfilImagem.setAttribute("src","assets/ZadielPerfil.png");
-            perfilImagem.setAttribute("alt","Ícone do Zadiel");
-        } else if (perfilEscolha == "artrodea") {
-            perfilImagem.setAttribute("src","assets/ArtrodeaPerfil.png");
-            perfilImagem.setAttribute("alt","Ícone do Artrodea");
         } else if (perfilEscolha == "shaka") {
             perfilImagem.setAttribute("src","assets/ShakaPerfil.png");
             perfilImagem.setAttribute("alt","Ícone do Shaka");
@@ -189,12 +215,39 @@ function atualizarPerfil() {
         } else if (perfilEscolha == "personagem-secreto-7") {
             perfilImagem.setAttribute("src",cdg("QPPEJP/bEZTGlEKBTX.LZR"));
             perfilImagem.setAttribute("alt",cdg("tWIZE NI bEZTG"));
-        } else if (perfilEscolha == "personagem-secreto-8-1" || perfilEscolha == "personagem-secreto-8-2") {
-            perfilImagem.setAttribute("src",cdg("QPPEJP/jQUTEXlEKBTX.LZR"));
-            perfilImagem.setAttribute("alt",cdg("tWIZE NQ jQUTEX"));
+        } else if (perfilEscolha == "personagem-secreto-8") {
+            perfilImagem.setAttribute("src",cdg("QPPEJP/jQUTEXjTJQlEKBTX.LZR"));
+            perfilImagem.setAttribute("alt",cdg("tWIZE NQ jQUTEX jTJQ"));
         }
     } else if (tema == "cataclismo") {
-        if (perfilEscolha == "caleb") {
+        if (perfilEscolha == "zadiel") {
+            perfilImagem.setAttribute("src","assets/ZadielPerfilCataclismo.png");
+            perfilImagem.setAttribute("alt","Ícone do Zadiel");
+        } else if (perfilEscolha == "tamiel") {
+            perfilImagem.setAttribute("src","assets/TamielPerfilCataclismo.png");
+            perfilImagem.setAttribute("alt","Ícone da Tamiel");
+        } else if (perfilEscolha == "artrodea") {
+            perfilImagem.setAttribute("src","assets/ArtrodeaPerfilCataclismo.png");
+            perfilImagem.setAttribute("alt","Ícone do Artrodea");
+        } else if (perfilEscolha == "frosted") {
+            perfilImagem.setAttribute("src","assets/FrostedPerfilCataclismo.png");
+            perfilImagem.setAttribute("alt","Ícone do Frosted");
+        } else if (perfilEscolha == "veneficus") {
+            perfilImagem.setAttribute("src","assets/VeneficusPerfilCataclismo.png");
+            perfilImagem.setAttribute("alt","Ícone do Veneficus");
+        } else if (perfilEscolha == "pignelson") {
+            perfilImagem.setAttribute("src","assets/PignelsonPerfilCataclismo.png");
+            perfilImagem.setAttribute("alt","Ícone do Pignelson");
+        } else if (perfilEscolha == "srwhuaity") {
+            perfilImagem.setAttribute("src","assets/SrWhuaityPerfilCataclismo.png");
+            perfilImagem.setAttribute("alt","Ícone do Sr. Whuaity");
+        } else if (perfilEscolha == "pontobelo") {
+            perfilImagem.setAttribute("src","assets/PontobeloPerfilCataclismo.png");
+            perfilImagem.setAttribute("alt","Ícone do Pontóbelo");
+        } else if (perfilEscolha == "vaelith") {
+            perfilImagem.setAttribute("src","assets/VaelithPerfilCataclismo.png");
+            perfilImagem.setAttribute("alt","Ícone do Vaelith");
+        } else if (perfilEscolha == "caleb") {
             perfilImagem.setAttribute("src","assets/CalebPerfilCataclismo.png")
             perfilImagem.setAttribute("alt","Ícone do Caleb")
         } else if (perfilEscolha == "kasyade") {
@@ -269,12 +322,6 @@ function atualizarPerfil() {
         } else if (perfilEscolha == "personagem-secreto-11") {
             perfilImagem.setAttribute("src",cdg("QPPEJP/pALEKjEWIlEKBTXwQJQWXTPUI.LZR"));
             perfilImagem.setAttribute("alt",cdg("WIZE NI pALEK jEWI"));
-        } else if (perfilEscolha == "zadiel") {
-            perfilImagem.setAttribute("src","assets/ZadielPerfilCataclismo.png");
-            perfilImagem.setAttribute("alt","Ícone do Zadiel");
-        } else if (perfilEscolha == "artrodea") {
-            perfilImagem.setAttribute("src","assets/ArtrodeaPerfilCataclismo.png");
-            perfilImagem.setAttribute("alt","Ícone do Artrodea");
         } else if (perfilEscolha == "shaka") {
             perfilImagem.setAttribute("src","assets/ShakaPerfilCataclismo.png");
             perfilImagem.setAttribute("alt","Ícone do Shaka");
@@ -335,12 +382,39 @@ function atualizarPerfil() {
         } else if (perfilEscolha == "personagem-secreto-7") {
             perfilImagem.setAttribute("src",cdg("QPPEJP/bEZTGlEKBTXwQJQWXTPUI.LZR"));
             perfilImagem.setAttribute("alt",cdg("tWIZE NI bEZTG"));
-        } else if (perfilEscolha == "personagem-secreto-8-1" || perfilEscolha == "personagem-secreto-8-2") {
-            perfilImagem.setAttribute("src",cdg("QPPEJP/jQUTEXlEKBTXwQJQWXTPUI.LZR"));
-            perfilImagem.setAttribute("alt",cdg("tWIZE NQ jQUTEX"));
+        } else if (perfilEscolha == "personagem-secreto-8") {
+            perfilImagem.setAttribute("src",cdg("QPPEJP/jQUTEXjTJQlEKBTXwQJQWXTPUI.LZR"));
+            perfilImagem.setAttribute("alt",cdg("tWIZE NQ jQUTEX jTJQ"));
         }
     } else if (tema == "aquarela") {
-        if (perfilEscolha == "caleb") {
+        if (perfilEscolha == "zadiel") {
+            perfilImagem.setAttribute("src","assets/ZadielPerfilAquarela.png");
+            perfilImagem.setAttribute("alt","Ícone do Zadiel");
+        } else if (perfilEscolha == "tamiel") {
+            perfilImagem.setAttribute("src","assets/TamielPerfilAquarela.png");
+            perfilImagem.setAttribute("alt","Ícone da Tamiel");
+        } else if (perfilEscolha == "artrodea") {
+            perfilImagem.setAttribute("src","assets/ArtrodeaPerfilAquarela.png");
+            perfilImagem.setAttribute("alt","Ícone do Artrodea");
+        } else if (perfilEscolha == "frosted") {
+            perfilImagem.setAttribute("src","assets/FrostedPerfilAquarela.png");
+            perfilImagem.setAttribute("alt","Ícone do Frosted");
+        } else if (perfilEscolha == "veneficus") {
+            perfilImagem.setAttribute("src","assets/VeneficusPerfilAquarela.png");
+            perfilImagem.setAttribute("alt","Ícone do Veneficus");
+        } else if (perfilEscolha == "pignelson") {
+            perfilImagem.setAttribute("src","assets/PignelsonPerfilAquarela.png");
+            perfilImagem.setAttribute("alt","Ícone do Pignelson");
+        } else if (perfilEscolha == "srwhuaity") {
+            perfilImagem.setAttribute("src","assets/SrWhuaityPerfilAquarela.png");
+            perfilImagem.setAttribute("alt","Ícone do Sr. Whuaity");
+        } else if (perfilEscolha == "pontobelo") {
+            perfilImagem.setAttribute("src","assets/PontobeloPerfilAquarela.png");
+            perfilImagem.setAttribute("alt","Ícone do Pontóbelo");
+        } else if (perfilEscolha == "vaelith") {
+            perfilImagem.setAttribute("src","assets/VaelithPerfilAquarela.png");
+            perfilImagem.setAttribute("alt","Ícone do Vaelith");
+        } else if (perfilEscolha == "caleb") {
             perfilImagem.setAttribute("src","assets/CalebPerfilAquarela.png")
             perfilImagem.setAttribute("alt","Ícone do Caleb")
         } else if (perfilEscolha == "kasyade") {
@@ -415,12 +489,6 @@ function atualizarPerfil() {
         } else if (perfilEscolha == "personagem-secreto-11") {
             perfilImagem.setAttribute("src",cdg("QPPEJP/pALEKjEWIlEKBTXqOAQKEXQ.LZR"));
             perfilImagem.setAttribute("alt",cdg("WIZE NI pALEK jEWI"));
-        } else if (perfilEscolha == "zadiel") {
-            perfilImagem.setAttribute("src","assets/ZadielPerfilAquarela.png");
-            perfilImagem.setAttribute("alt","Ícone do Zadiel");
-        } else if (perfilEscolha == "artrodea") {
-            perfilImagem.setAttribute("src","assets/ArtrodeaPerfilAquarela.png");
-            perfilImagem.setAttribute("alt","Ícone do Artrodea");
         } else if (perfilEscolha == "shaka") {
             perfilImagem.setAttribute("src","assets/ShakaPerfilAquarela.png");
             perfilImagem.setAttribute("alt","Ícone do Shaka");
@@ -486,7 +554,34 @@ function atualizarPerfil() {
             perfilImagem.setAttribute("alt",cdg("tWIZE NQ jQUTEX"));
         }
     } else if (tema == "tormenta") {
-        if (perfilEscolha == "caleb") {
+        if (perfilEscolha == "zadiel") {
+            perfilImagem.setAttribute("src","assets/ZadielPerfilTormenta.png");
+            perfilImagem.setAttribute("alt","Ícone do Zadiel");
+        } else if (perfilEscolha == "tamiel") {
+            perfilImagem.setAttribute("src","assets/TamielPerfilTormenta.png");
+            perfilImagem.setAttribute("alt","Ícone da Tamiel");
+        } else if (perfilEscolha == "artrodea") {
+            perfilImagem.setAttribute("src","assets/ArtrodeaPerfilTormenta.png");
+            perfilImagem.setAttribute("alt","Ícone do Artrodea");
+        } else if (perfilEscolha == "frosted") {
+            perfilImagem.setAttribute("src","assets/FrostedPerfilTormenta.png");
+            perfilImagem.setAttribute("alt","Ícone do Frosted");
+        } else if (perfilEscolha == "veneficus") {
+            perfilImagem.setAttribute("src","assets/VeneficusPerfilTormenta.png");
+            perfilImagem.setAttribute("alt","Ícone do Veneficus");
+        } else if (perfilEscolha == "pignelson") {
+            perfilImagem.setAttribute("src","assets/PignelsonPerfilTormenta.png");
+            perfilImagem.setAttribute("alt","Ícone do Pignelson");
+        } else if (perfilEscolha == "srwhuaity") {
+            perfilImagem.setAttribute("src","assets/SrWhuaityPerfilTormenta.png");
+            perfilImagem.setAttribute("alt","Ícone do Sr. Whuaity");
+        } else if (perfilEscolha == "pontobelo") {
+            perfilImagem.setAttribute("src","assets/PontobeloPerfilTormenta.png");
+            perfilImagem.setAttribute("alt","Ícone do Pontóbelo");
+        } else if (perfilEscolha == "vaelith") {
+            perfilImagem.setAttribute("src","assets/VaelithPerfilTormenta.png");
+            perfilImagem.setAttribute("alt","Ícone do Vaelith");
+        } else if (perfilEscolha == "caleb") {
             perfilImagem.setAttribute("src","assets/CalebPerfilTormenta.png")
             perfilImagem.setAttribute("alt","Ícone do Caleb")
         } else if (perfilEscolha == "kasyade") {
@@ -561,12 +656,6 @@ function atualizarPerfil() {
         } else if (perfilEscolha == "personagem-secreto-11") {
             perfilImagem.setAttribute("src",cdg("QPPEJP/pALEKjEWIlEKBTXjIKUEZJQ.LZR"));
             perfilImagem.setAttribute("alt",cdg("WIZE NI pALEK jEWI"));
-        } else if (perfilEscolha == "zadiel") {
-            perfilImagem.setAttribute("src","assets/ZadielPerfilTormenta.png");
-            perfilImagem.setAttribute("alt","Ícone do Zadiel");
-        } else if (perfilEscolha == "artrodea") {
-            perfilImagem.setAttribute("src","assets/ArtrodeaPerfilTormenta.png");
-            perfilImagem.setAttribute("alt","Ícone do Artrodea");
         } else if (perfilEscolha == "shaka") {
             perfilImagem.setAttribute("src","assets/ShakaPerfilTormenta.png");
             perfilImagem.setAttribute("alt","Ícone do Shaka");
@@ -627,44 +716,110 @@ function atualizarPerfil() {
         } else if (perfilEscolha == "personagem-secreto-7") {
             perfilImagem.setAttribute("src",cdg("QPPEJP/bEZTGlEKBTXjIKUEZJQ.LZR"));
             perfilImagem.setAttribute("alt",cdg("tWIZE NI bEZTG"));
-        } else if (perfilEscolha == "personagem-secreto-8-1" || perfilEscolha == "personagem-secreto-8-2") {
-            perfilImagem.setAttribute("src",cdg("QPPEJP/jQUTEXlEKBTXjIKUEZJQ.LZR"));
-            perfilImagem.setAttribute("alt",cdg("tWIZE NQ jQUTEX"));
+        } else if (perfilEscolha == "personagem-secreto-8") {
+            perfilImagem.setAttribute("src",cdg("QPPEJP/jQUTEXjTJQlEKBTXjIKUEZJQ.LZR"));
+            perfilImagem.setAttribute("alt",cdg("tWIZE NQ jQUTEX jTJQ"));
         }
 }
 
-    if (perfilEscolha == "caleb") {
+    if (perfilEscolha == "zadiel") {
+        ficha = cdg("☹★∹☾★∹☭☀∹η★∹η★∹☭♫∹✇∞∹✇∞∹✇∞∹✇∞∹☭∹✇∞∹♫∞∹✇∞∹♫∞∹η☭∹♫∞∹♫∞∹♫☭∹★∞∹∞∹η☭∹∞∹∞∹η★∹✇∞∹∞∹∞∹η★∹★★∹η★").split(",");
+        vantagens = cdg("♫∹∞∹∞∹☀∹☀∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹☀∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹☀").split(",");
+        periciasSecretas = ["en","mp","mi"];
+        entidade = false;
+        old = false;
+    } else if (perfilEscolha == "tamiel") {
+        ficha = cdg("η✇∹η✇∹η∞∹☠☭∹★∞∹♫∞∹☭∞∹η∞∹♫☾∹☀☾∹♫☾∹♫∹☹∞∹♫∹♫∹♫∹♫☾∹☹☾∹✇∞∹✇∞∹∞∹☠☭∹∞∹☀★∹☭∞∹∞∹∞∹∞∹☠☭∹★☾∹☠✇").split(",");
+        vantagens = cdg("☀∹✇∹✇∹✇∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹✇∹∞∹∞∹♫∹∞∹∞∹∞∹☀∹∞∹♫").split(",");
+        periciasSecretas = ["en","ru","mp"];
+        entidade = false;
+        old = false;
+    } else if (perfilEscolha == "artrodea") {
+        ficha = cdg("☭∞∹η∞∹☀✇∹☹∞∹η∞∹η★∹✇☾∹✇☠∹∞∹η♫∹✇♫∹✇∞∹★∞∹∞∹♫∞∹η★∹☭☠∹∞∹∞∹♫∞∹∞∹η★∹∞∹♫∞∹η∞∹∞∹∞∹∞∹☹∞∹♫∞∹☹∞").split(",");
+        vantagens = cdg("∞∹☀∹∞∹♫∹♫∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹✇∹∞∹∞∹∞∹♫∹∞∹♫").split(",");
+        periciasSecretas = ["en","ru","mp"];
+        entidade = false;
+        old = false;
+    } else if (perfilEscolha == "frosted") {
+        ficha = cdg("η∞∹☠η∹☠∞∹η∞∹☠∞∹✇∞∹✇∞∹✇☾∹✇∞∹η☾∹✇∞∹∞∹∞∹∞∹☾∹♫☾∹∞∹✇∞∹η☾∹η☾∹∞∹☾✇∹∞∹∞∹☾★∹∞∹☾✇∹∞∹☠η∹✇∞∹☠η").split(",");
+        vantagens = cdg("♫∹☀∹✇∹♫∹✇∹∞∹∞∹♫∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹♫∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹☀∹∞∹✇").split(",");
+        periciasSecretas = ["en","ru","mp","pr"];
+        entidade = false;
+        old = false;
+    } else if (perfilEscolha == "veneficus") {
+        ficha = cdg("η★∹η☭∹∞∹η★∹η★∹♫∞∹☭∞∹☭∞∹✇☠∹☾∞∹★☾∹✇☾∹☀∞∹☾∹☾∹♫♫∹♫★∹∞∹∞∹☹∞∹∞∹η★∹∞∹☀∞∹η☭∹∞∹∞∹∞∹☹∞∹☹∞∹☹∞").split(",");
+        vantagens = cdg("✇∹✇∹∞∹✇∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹♫∹∞∹∞∹∞∹☀∹♫∹♫").split(",");
+        periciasSecretas = ["en","ru","mp"];
+        entidade = false;
+        old = false;
+    } else if (perfilEscolha == "pignelson") {
+        ficha = cdg("☹η∹☹☭∹☾∞∹☹☭∹♫☾∹☹☭∹☾∞∹☾∞∹☭∞∹☾∞∹☾∞∹♫∹✇✇∹☹☭∹✇♫∹☾∞∹♫∹♫∹∞∹☀∞∹∞∹☹η∹∞∹∞∹∞∹∞∹∞∹∞∹☹☭∹☀☾∹☹☭").split(",");
+        vantagens = cdg("♫∹✇∹∞∹✇∹∞∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹✇").split(",");
+        periciasSecretas = ["en"];
+        entidade = false;
+        old = false;
+    } else if (perfilEscolha == "srwhuaity") {
+        ficha = cdg("☭♫∹☭♫∹☾♫∹☾♫∹☭☭∹☾♫∹☭♫∹☭♫∹♫∹☭∞∹☭♫∹☭♫∹♫∹♫∹♫∹♫∹♫∹☭☭∹♫∹☭☭∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹☭♫∹☭∞").split(",");
+        vantagens = cdg("♫∹♫∹∞∹∞∹☀∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
+        periciasSecretas = [""];
+        entidade = false;
+        old = false;
+    } else if (perfilEscolha == "pontobelo") {
+        ficha = cdg("☾✇∹★✇∹☀☭∹★☭∹☀☀∹★♫∹☀☠∹☠∹★∹★★∹☀☀∹♫∹☀★∹★☀∹✇☀∹✇☠∹★☠∹♫★∹✇★∹★★∹∞∹★η∹∞∹∞∹∞∹∞∹∞∹∞∹★★∹★★∹✇★").split(",");
+        vantagens = cdg("✇∹✇∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
+        periciasSecretas = ["en"];
+        entidade = false;
+        old = false;
+    } else if (perfilEscolha == "vaelith") {
+        ficha = cdg("☀☠∹★∞∹✇∞∹★∞∹☾∞∹✇∹✇☾∹☀∞∹★☾∹☭∞∹♫☾∹♫☾∹☾☾∹♫☾∹✇∞∹✇∞∹☾∞∹♫☾∹✇∞∹★∞∹∞∹☭∞∹∞∹∞∹∞∹∞∹∞∹∞∹☭∞∹★☹∹★☹").split(",");
+        vantagens = cdg("♫∹♫∹∞∹✇∹♫∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
+        periciasSecretas = ["en"];
+        entidade = false;
+        old = false;
+    
+
+    } else if (perfilEscolha == "caleb") {
         ficha = cdg("☹✇∹☹∞∹☾∞∹☾∞∹✇∹☾∞∹☾∞∹☾∞∹☾∞∹✇∹☾∞∹♫☾∹☾∞∹✇∹✇∹✇∹✇∹✇∹✇∹☾∞∹☹∞∹☹∞∹☹∞∹∞∹∞∹∞∹☾∞").split(",");
         vantagens = cdg("✇∹♫∹♫∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹♫∹✇∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "kasyade") {
         ficha = cdg("✇η∹☹✇∹☹✇∹☭∞∹★∞∹☭η∹☭η∹☭η∹☾∞∹☀✇∹∞∹☭∞∹★✇∹∞∹∞∹∞∹☭∞∹★∞∹☀∞∹☭η∹☹✇∹☭☠∹☹✇∹∞∹∞∹∞∹☭η").split(",");
         vantagens = cdg("♫∹♫∹✇∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹♫∹∞∹✇∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "rascal") {
         ficha = cdg("☾☾∹☹✇∹☹✇∹☾☠∹★☾∹★✇∹★∞∹☭∞∹★☾∹★∞∹☾☾∹☾∞∹☭∞∹♫∹✇∞∹♫∹★∞∹☀∞∹☀☾∹☀∞∹☹✇∹☹∞∹☹✇∹∞∹∞∹∞∹☭☾").split(",");
         vantagens = cdg("♫∹✇∹♫∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹♫∹✇∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "jonasvictor") {
         ficha = cdg("♫∞∹☀∞∹☾∞∹☭∞∹☭★∹☀☾∹☾☾∹☾∞∹☾∞∹☾∞∹☭★∹☭★∹☾★∹☀☾∹★☠∹♫∞∹☾∞∹☀☾∹♫∞∹♫∞∹♫∞∹♫☾∹★∞∹∞∹∞∹∞∹☭★").split(",");
         vantagens = cdg("∞∹♫∹♫∹∞∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "udryk") {
         ficha = cdg("☾★∹☭★∹♫∹☭★∹♫∞∹✇∞∹✇∹♫☾∹☭★∹☾∞∹☭★∹☭★∹☾☾∹✇∹♫☾∹✇η∹☭∞∹☭∞∹♫∹★♫∹★η∹☭★∹☭★∹∞∹∞∹∞∹★∞").split(",");
         vantagens = cdg("♫∹✇∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } if (perfilEscolha == "kael") {
         ficha = cdg("★∞∹☾∞∹✇☾∹♫☾∹♫∞∹✇∞∹☀☾∹☀☾∹☾∞∹★☾∹☀☾∹☭∞∹★∞∹♫∞∹✇∞∹☾☾∹✇☾∹✇☾∹✇☾∹✇∞∹★∞∹♫∞∹☾☾∹∞∹∞∹∞∹☾☾").split(",");
         vantagens = cdg("∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "placenta") {
         ficha = cdg("☭∞∹☭∞∹☭∞∹☭★∹☭∞∹∞∹∞∹∞∹★☾∹∞∹☭★∹∞∹☾∞∹∞∹★☹∹∞∹☀∞∹∞∹☭★∹☭★∹☭★∹☭★∹☭★∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("✇∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "benjamim") {
         ficha = cdg("☭∞∹☭∞∹☭∞∹☭∞∹☭∞∹∞∹∞∹∞∹★☾∹∞∹☭∞∹∞∹☾∞∹∞∹∞∹∞∹☀∞∹∞∹★☾∹✇∞∹☭∞∹☭∞∹☾∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("✇∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
+
+
     } else if (perfilEscolha == "izumi") {
         if (harmonia == false) {
             entidade = false;
@@ -674,18 +829,22 @@ function atualizarPerfil() {
             ficha = cdg("♫∞☹☀∹♫∞☾☭∹☭η∹♫∞☭η∹♫∞☭☠∹♫∞☭☾∹♫∞☾∞∹♫∞☭∞∹♫∞☾☾∹♫∞☾∞∹♫∞☾∞∹♫∞★∞∹♫∞☾∞∹♫∞☭∞∹♫∞☾∞∹♫∞☹✇∹♫∞☾∞∹♫∞★∞∹♫∞☾☾∹♫∞☭∞∹♫∞☭☾∹♫∞☾∞∹♫∞☭∞∹♫∞∞∹♫∞∞∹♫∞∞∹♫∞☹☾").split(",");
         }
         vantagens = cdg("∞∹✇∹✇∹✇∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹∞∹∞∹∞∹∞∹♫∹∞∹✇∹∞∹∞∹∞∹∞∹∞∹✇").split(",");
+        old = true;
     } else if (perfilEscolha == "victoria") {
         ficha = cdg("★∞∹☾∞∹☭∞∹☾☾∹∞∹★☾∹☾∞∹☾∞∹☾∞∹☀☾∹☾☾∹∞∹☭∞∹∞∹∞∹∞∹☾∞∹★∞∹∞∹∞∹☾∞∹☾∞∹☭∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("✇∹♫∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "vladimir") {
         ficha = cdg("☭∞∹☭η∹☭η∹☭∞∹☭∞∹☭η∹☾☾∹☭∞∹∞∹∞∹☭∞∹★∞∹∞∹∞∹∞∹∞∹☭∞∹☀∞∹☭η∹☭η∹☾∞∹☭η∹☭∞∹∞∹∞∹∞∹☾★").split(",");
         vantagens = cdg("∞∹✇∹✇∹♫∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹♫∹∞∹∞∹∞∹♫").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "rodrigo") {
         ficha = cdg("♫☠∞∹-☭∞∹♫☠∞∹η∞∹∞∹∞∹∞∹∞∹η∞∹η∞∹η∞∹-♫♫∞∹-☭∞∹∞∹♫∞∹♫☹∞∹★∞∹★∞∹☀∞∹✇∞∹η∞∹η∞∹-☭∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("♫∹∞∹♫∹✇∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "planetafetal") {
         if (harmonia == false) {
             entidade = false;
@@ -695,6 +854,7 @@ function atualizarPerfil() {
             ficha = cdg("♫∞☹∞∹♫∞☾∹♫∞☹∞∹♫∞☠★∹♫∞☹∞∹♫∞☹∞∹♫∞☾∞∹♫∞∞∹♫∞✇∞∹♫∞☾∹♫∞☾∞∹-♫∞♫∞∹♫∞♫☾∹♫∞☾∹♫∞☾∞∹♫∞♫☾∹♫∞☀∞∹♫∞☀∞∹♫∞☹∞∹♫∞☹∞∹♫∞☹∞∹♫∞☠★∹♫∞♫☾∹♫∞∞∹♫∞∞∹♫∞∞∹♫∞∞").split(",");
         }
         vantagens = cdg("✇∹∞∹∞∹☀∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹★∹∞∹∞∹∞∹∞∹∞").split(",");
+        old = true;
     } else if (perfilEscolha == "teco") {
         if (harmonia == false) {
             entidade = false;
@@ -704,6 +864,7 @@ function atualizarPerfil() {
             ficha = cdg("♫∞η☭∹♫∞☠∞∹♫∞☠∞∹♫∞η☭∹♫∞η☭∹♫∞☭✇∹♫∞♫∞∹♫∞∞∹♫∞☭☭∹♫∞☾∞∹♫∞★∞∹♫∞η✇∹♫∞♫∞∹♫∞∞∹♫∞★∞∹♫∞★∞∹♫∞∞∹♫∞☾∹♫∞∞∹♫∞∞∹♫∞♫☾∹♫∞η☭∹♫∞η☭∹♫∞∞∹♫∞∞∹♫∞∞∹♫∞☀☭").split(",");
         }
         vantagens = cdg("∞∹☀∹✇∹♫∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹★∹☀∹∞∹∞∹∞∹∞").split(",");
+        old = true;
     } else if (perfilEscolha == "laicapse") {
         if (harmonia == false) {
             entidade = false;
@@ -713,10 +874,12 @@ function atualizarPerfil() {
             ficha = cdg("♫∞☭☾∹♫∞☾∞∹♫∞η★∹♫∞☾♫∹♫∞☭∞∹♫∞☭η∹♫∞✇∞∹♫∞☭✇∹♫∞☾∞∹♫∞☾∞∹♫∞♫∞∹♫∞☭∞∹♫∞☀♫∹♫∞☀∞∹♫∞☹∞∹♫∞☀∞∹♫∞☀☀∹♫∞✇η∹♫∞η∞∹♫∞η★∹♫∞☹✇∹♫∞☹✇∹♫∞☹∞∹♫∞∞∹♫∞∞∹♫∞∞∹♫∞★∞").split(",");
         }
         vantagens = cdg("♫∹♫∹★∹♫∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹♫∹★∹♫∹✇∹✇∹∞∹∞∹∞∹∞").split(",");
+        old = true;
     } else if (perfilEscolha == "lincoln") {
         ficha = cdg("☾∹✇∞∹☀∞∹☹✇∹☹☭∹☭★∹∞∹∞∹★☾∹♫∞∹☭☀∹★∞∹∞∹∞∹☾∞∹∞∹☾∞∹☾∞∹η∞∹☾☠∹☀∞∹✇☾∹☀∞∹∞∹∞∹∞∹☭∞").split(",");
         vantagens = cdg("∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "jonas") {
         if (harmonia == false) {
             entidade = false;
@@ -726,6 +889,7 @@ function atualizarPerfil() {
             ficha = cdg("♫∞☹☭∹♫∞☹☭∹♫∞☹☭∹♫∞☹☭∹♫∞☹✇∹♫∞☹✇∹♫∞∞∹♫∞☾∞∹♫∞∞∹♫∞∞∹♫∞☾∞∹♫∞☹✇∹♫∞☾∞∹♫∞∞∹♫∞∞∹♫∞☾∞∹♫∞☹✇∹♫∞☹✇∹♫∞∞∹♫∞☾∞∹♫∞☹✇∹♫∞☾∞∹♫∞☹✇∹♫∞∞∹♫∞∞∹♫∞∞∹♫∞☹✇").split(",");
         }
         vantagens = cdg("∞∹✇∹♫∹☀∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹☀∹☀∹∞∹∞∹♫∹∞∹♫∹∞∹∞∹∞∹∞").split(",");
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-1") {
         if (harmonia == false) {
             entidade = false;
@@ -735,34 +899,42 @@ function atualizarPerfil() {
             ficha = cdg("♫∞ηη∹♫∞ηη∹♫∞ηη∹♫∞η∞∹♫∞☾☠∹♫∞η∞∹♫∞η∞∹♫∞η∞∹♫∞η∞∹♫∞☾∞∹♫∞η∞∹♫∞♫η∹♫∞η∞∹♫∞∞∹♫∞∞∹♫∞∞∹♫∞ηη∹♫∞ηη∹♫∞★☾∹♫∞η∞∹♫∞ηη∹♫∞η∞∹♫∞η∞∹♫∞∞∹♫∞∞∹♫∞∞∹♫∞η∞").split(",");
         }
         vantagens = cdg("✇∹✇∹✇∹∞∹♫∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹♫∹∞∹∞∹♫∹☀∹∞∹☾∹∞∹∞∹∞∹✇").split(",");
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-9-1") {
         ficha = cdg("☭∞∹☠∞∹☭∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-9-2") {
         ficha = cdg("☭∞∹☭∞∹☠∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-9-3") {
         ficha = cdg("☠∞∹☭∞∹☭∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-10-1") {
         ficha = cdg("η∞∹✇∞∹☠∞∹☭η∹♫∞∹☭☾∹☾∞∹☭∞∹☾☾∹☾∞∹☾∞∹∞∹∞∹☭∞∹☾∞∹★∞∹☾∞∹★∞∹☾☾∹☠∞∹♫∞∞∹☠∞∹η∞∹∞∹∞∹∞∹☹☾").split(",");
         vantagens = cdg("∞∹✇∹∞∹✇∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-10-2") {
         ficha = cdg("☹∞∹☭∞∹☹∞∹η∞∹∞∹η∞∹η∞∹η∞∹η∞∹☾∞∹η∞∹∞∹η∞∹∞∹∞∹∞∹η∞∹η∞∹☾∹η∞∹η∞∹η∞∹η∞∹∞∹∞∹∞∹η∞").split(",");
         vantagens = cdg("✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-10-3") {
         ficha = cdg("♫∞∞∹∞∹∞∹☠★∹♫∞∞∹☹∞∹☾∞∹∞∹✇∞∹☾∹☾∞∹☾∞∹☾∞∹☾∹☾∞∹♫∞∞∹☀∞∹☀∞∹☹∞∹∞∹♫∞∞∹∞∹♫∞∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("∞∹∞∹∞∹☀∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-11") {
         ficha = cdg("♫∞☭∹♫♫∞∹♫♫∞∹☠★∹☠★∹☭η∹♫∞∹∞∹☹∞∹☾∞∹★∞∹η✇∹♫∞∹∞∹★∞∹★∞∹∞∹☾∹♫∞∞∹♫∞∞∹☾∞∹♫∞∞∹♫∞☭∹∞∹∞∹∞∹☀☭").split(",");
         vantagens = cdg("♫∹☀∹★∹♫∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹★∹♫∹☭∹☭∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-12-1") {
         if (harmonia == false) {
             entidade = false;
@@ -772,6 +944,7 @@ function atualizarPerfil() {
             ficha = cdg("♫∞☠∞∹♫∞η∞∹♫∞☠∞∹♫∞☠∞∹♫∞∞∹♫∞☠∞∹♫∞☠∞∹♫∞☠∞∹♫∞✇∞∹♫∞☀∞∹♫∞♫∞∹♫∞♫∞∹♫∞☭∞∹♫∞★∞∹♫∞★∞∹♫∞★∞∹♫∞✇∞∹♫∞☠∞∹♫∞☠∞∹♫∞☹∞∹♫∞∞∹♫∞∞∹♫∞∞∹♫∞∞").split(",");
         }
         vantagens = cdg("✇∹∞∹♫∹✇∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹✇∹♫∹∞∹∞∹∞∹∞").split(",");
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-12-2") {
         if (harmonia == false) {
             entidade = false;
@@ -781,104 +954,222 @@ function atualizarPerfil() {
             ficha = cdg("♫∞☾∹♫∞☀☾∹♫∞☾∞∹♫∞☹✇∹♫∞☹☭∹♫∞☭★∹♫∞∞∹♫∞∞∹♫∞★☾∹♫∞♫∞∹♫∞☭☀∹♫∞★∞∹♫∞∞∹♫∞∞∹♫∞☾∞∹♫∞∞∹♫∞☾∞∹♫∞☾∞∹♫∞η∞∹♫∞☾☠∹♫∞☀∞∹♫∞☾∞∹♫∞☀∞∹♫∞∞∹♫∞∞∹♫∞∞∹♫∞☭∞").split(",");
         }
         vantagens = cdg("∞∹∞∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
-    } else if (perfilEscolha == "zadiel") {
-        ficha = cdg("η✇∹η✇∹η✇∹η✇∹η✇∹η✇∹☾∞∹☭∞∹☾∞∹★∞∹∞∹✇☾∹★☾∹☾∞∹♫∞∹♫☾∹☹η∹☭∞∹η✇∹η✇∹η✇∹η✇∹η✇∹∞∹☀♫∹∞∹η✇").split(",");
-        vantagens = cdg("☀∹∞∹∞∹☀∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹★∹★∹∞∹♫∹∞∹∞∹∞∹∞").split(",");
-        entidade = false;
-    } else if (perfilEscolha == "artrodea") {
-        ficha = cdg("η☭∹η☭∹η∞∹η☭∹η☭∹☾☾∹☀∞∹☀♫∹★∞∹☭∞∹♫∞∹η☭∹☾∞∹☾∞∹η☭∹η∞∹✇☾∹✇☾∹★∞∹☹∞∹η☭∹☾∞∹η☭∹∞∹∞∹∞∹η☭").split(",");
-        vantagens = cdg("✇∹∞∹∞∹♫∹☀∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹♫∹♫∹∞∹∞∹♫∹∞∹★∹∞∹✇∹∞∹∞∹∞∹∞").split(",");
-        entidade = false;
+        old = true;
+
+
     } else if (perfilEscolha == "shaka") {
         ficha = cdg("☹∞∹☹∞∹☹∞∹☹∞∹♫∞∹☹∞∹☹∞∹☹∞∹☹∞∹♫∞∹♫∞∹♫∞∹☹∞∹♫∞∹♫∞∹♫∞∹✇η∹✇η∹☹∞∹☹∞∹☹∞∹☹∞∹☹∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("✇∹✇∹♫∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "kyomi") {
         ficha = cdg("η☀∹☭☹∹☹☠∹☭♫∹☭♫∹☹☾∹☹☾∹☾∞∹☹☭∹☹∞∹♫∞∹☾∹✇∞∹☾∞∹☹☾∹η∞∹☀☾∹✇∞∹☹∞∹☠✇∹η☾∹☀∞∹☹∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("♫∹✇∹✇∹✇∹♫∹☀∹∞∹∞∹☀∹☀∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹✇∹☀∹∞∹♫∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "lux") {
         ficha = cdg("☹η∹☹η∹☹η∹☹η∹☹η∹☹η∹∞∹∞∹☹η∹☹η∹∞∹✇☭∹∞∹☹η∹☹η∹∞∹☹η∹☹η∹☹η∹☹η∹☹η∹☹η∹☹η∹∞∹∞∹∞∹☹η").split(",");
         vantagens = cdg("✇∹✇∹✇∹∞∹∞∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∞∹∞∹♫∹∞∹♫∹♫∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "mabel") {
         ficha = cdg("☭∞∹☾∞∹☾∞∹★∞∹✇∞∹★∞∹☾☾∹☀∞∹★∞∹☾∞∹✇☾∹✇∞∹★η∹♫☾∹☀∞∹☭η∹☭∞∹☾∞∹☭☭∹★☾∹☭η∹☭∞∹☭∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("✇∹♫∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹✇∹∞∹♫∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "yukkimi") {
         ficha = cdg("☹η∹☹η∹☹η∹☹η∹☹η∹☾∞∹☾∞∹☾∞∹★∞∹☾☾∹♫∹★∞∹☹∞∹♫∹☾∞∹★∞∹♫∹♫∹☹η∹☹η∹♫∞∹☹☾∹☹∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("∞∹♫∹∞∹✇∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹✇∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "anagi") {
         ficha = cdg("☭η∹☭η∹☭η∹☭η∹☭η∹☭η∹☀∞∹☀∞∹☭η∹☾∞∹∞∹☭∞∹☭∞∹∞∹∞∹∞∹∞∹★✇∹☭η∹☭η∹☭η∹☀∞∹☭η∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("♫∹✇∹♫∹✇∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹♫∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-2-1") {
         ficha = cdg("☭∞∹☭∞∹☭∞∹☀∞∹☭∞∹★∞∹★∞∹☭∞∹☀∞∹✇∞∹∞∹∞∹∞∹☾∹∞∹♫∞∹♫∞∹♫∞∹∞∹★∞∹☭∞∹✇∞∹☭∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-2-2") {
         ficha = cdg("★∞∹★∞∹★∞∹♫∞∹★∞∹♫∞∹✇∞∹☀∞∹♫∞∹♫∞∹∞∹★∞∹☀∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇∞∹☀∞∹☾∹★∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-2-3") {
         ficha = cdg("☭∞∹☭∞∹☭∞∹✇∞∹★∞∹★∞∹☀∞∹☾∞∹☀∞∹★∞∹∞∹★∞∹★∞∹∞∹∞∹✇∞∹♫∞∹♫∞∹∞∹★∞∹☭∞∹♫∞∹☭∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-2-4") {
         ficha = cdg("☭∞∹☀∞∹☭∞∹☀∞∹☭∞∹☀∞∹☀∞∹★∞∹☀∞∹★∞∹∞∹✇∞∹★∞∹∞∹∞∹★∞∹♫∞∹♫∞∹∞∹★∞∹☾∞∹♫∞∹☾∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-2-5") {
         ficha = cdg("☹✇∹☭∞∹☹✇∹☾∞∹☹✇∹☭∞∹☾∞∹☾∞∹☾∞∹☭∞∹∞∹✇∞∹☾∞∹∞∹∞∹☭∞∹★∞∹★∞∹∞∹☭∞∹☹✇∹☀∞∹☹✇∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-2-6") {
         ficha = cdg("∞∹☭∞∹∞∹∞∹∞∹∞∹∞∹∞∹☾∞∹✇∞∹∞∹☭∞∹∞∹∞∹∞∹☭∞∹∞∹∞∹∞∹∞∹∞∹∞∹☭∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-3") {
         ficha = cdg("η☾∹η☾∹η☾∹★∞∹✇∞∹★∞∹☾☾∹☹∞∹ηη∹☹∞∹✇☾∹☾∹η∞∹♫☾∹☀∞∹ηη∹☭∞∹☾∞∹☭☭∹☭☾∹ηη∹☭∞∹ηη∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("✇∹∞∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-4") {
         ficha = cdg("η∞∹η∞∹η∞∹☾∞∹∞∹η∞∹∞∹∞∹✇∞∹♫∞∹∞∹∞∹∞∹∞∹∞∹★∞∹☭∞∹☀∞∹η∞∹η∞∹η∞∹∞∹☹∞∹∞∹∞∹∞∹☭∞").split(",");
         vantagens = cdg("♫∹✇∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-5") {
         ficha = cdg("♫∞∹η☭∹♫∞∹η☭∹η☭∹☾☾∹☀∞∹☀♫∹★∞∹☭∞∹♫∞∹η☭∹η☭∹✇∞∹η☭∹♫∹✇☾∹✇☾∹★∞∹☹∞∹η☭∹☾∞∹η☭∹∞∹∞∹∞∹η☭").split(",");
         vantagens = cdg("∞∹✇∹∞∹♫∹☀∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹✇∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-6-1") {
         ficha = cdg("☹☾∹η☀∹☠☀∹☭∞∹☀☾∹ηη∹☹∞∹☹∞∹☭∞∹☀★∹☀∞∹✇∞∹☀☾∹♫☾∹☾∞∹☀∞∹✇☾∹♫☾∹ηη∹ηη∹ηη∹☭∞∹η☀∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("✇∹✇∹✇∹♫∹∞∹✇∹♫∹♫∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹✇∹✇∹♫∹✇∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-6-2") {
         ficha = cdg("☀☾∹☹∞∹★☾∹☹∞∹ηη∹★∞∹☾∞∹☀∞∹☹∞∹ηη∹★∞∹ηη∹☀∞∹★∞∹ηη∹ηη∹☀∞∹☀∞∹☭∞∹☹∞∹☀∞∹☾∞∹η∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("∞∹✇∹∞∹✇∹☀∹∞∹∞∹∞∹∞∹♫∹∞∹☀∹∞∹∞∹☾∹☀∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-6-3") {
         ficha = cdg("♫∞∹ηη∹ηη∹ηη∹✇☀∹☾∹☹∞∹ηη∹☭☾∹☭☭∹∞∹ηη∹☭☀∹∞∹ηη∹ηη∹♫☾∹♫☭∹☭☠∹☹∞∹☭☾∹☭☠∹ηη∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("∞∹✇∹☀∹✇∹∞∹☾∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹☀∹☀∹∞∹∞∹∞∹∞∹☀∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-6-4") {
         ficha = cdg("η∞∹☾∹η∞∹✇☾∹☾∞∹☭∹☹∞∹☹∞∹☀∞∹★∞∹☭∞∹-♫∞∹-♫∞∹☀∞∹✇∞∹☀✇∹✇☀∹✇✇∹☹∞∹☹∞∹☹∞∹☹∞∹-♫∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("✇∹∞∹✇∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     } else if (perfilEscolha == "personagem-secreto-7") {
         ficha = cdg("♫∞✇∞∹♫∞✇∞∹♫∞★∞∹♫∞♫☾∹♫∞∞☀∹♫∞∞✇∹♫∞∞♫∹♫∞∞♫∹♫∞∞♫∹♫∞∞♫∹♫∞∞∞∹♫∞∞♫∹♫∞∞♫∹♫∞∞♫∹♫∞∞♫∹♫∞∞♫∹♫∞∞♫∹♫∞∞♫∹♫∞☀☀∹♫∞♫☾∹♫∞✇∞∹♫∞∞♫∹♫∞✇∞∹∞∹∞∹∞∹∞").split(",");
         vantagens = cdg("∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞").split(",");
         entidade = true;
-    } else if (perfilEscolha == "personagem-secreto-8-1") {
-        ficha = cdg("η☾∹☹☠∹♫∞☀∹☾∞∹♫∞∹η∞∹η∞∹η∞∹η∞∹★∞∹∞∹☀☾∹☹☾∹✇∹✇∹☾∹η∞∹η∞∹η∞∹☠η∹☠η∹☭∞∹☠☀∹∞∹∞∹η☾∹☭∞").split(",");
-        vantagens = cdg("✇∹✇∹☀∹∞∹∞∹☾∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹☾∹∞∹✇∹∞∹∞∹∞∹∞").split(",");
-        entidade = false;
-    } else if (perfilEscolha == "personagem-secreto-8-2") {
+        old = true;
+    } else if (perfilEscolha == "personagem-secreto-8") {
         ficha = cdg("☀η∞∹-✇♫☭∹☀☠η∹☾∞∹♫∞∹η∞∹η∞∹η∞∹η∞∹★∞∹∞∹-✇☭∞∹-✇✇∞∹✇∹✇∹☀∞∞∹η∞∹η∞∹η∞∹☠η∹☠η∹☭∞∹-✇∞✇∹∞∹∞∹η☾∹☭∞").split(",");
         vantagens = cdg("✇∹✇∹☀∹∞∹∞∹☾∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹✇∹☾∹∞∹✇∹∞∹∞∹∞∹∞").split(",");
         entidade = false;
+        old = true;
     }
     
+    if (old == true) {
+        periciaSelector.innerHTML = `<option value="5">Sanidade</option>
+                <option value="6">Imunidade</option>
+                <option value="7">Fôlego</option>
+                <option value="8">Percepção</option>
+                <option value="9">Intuição</option>
+                <option value="10">Tecnologia</option>
+                <option value="11">Furtividade</option>
+                <option value="12">Acrobacia</option>
+                <option value="13">Adestramento</option>
+                <option value="14">Lábia</option>
+                <option value="15">Intimidação</option>
+                <option value="16">Medicina</option>
+                <option value="17">Primeiros-Socorros</option>
+                <option value="18">Misticismo</option>
+                <option value="19">Poder</option>
+                <option value="20">Corpo-a-Corpo</option>
+                <option value="21">Mira</option>
+                <option value="22">Reflexos</option>
+                <option value="23">Música</option>
+                <option value="24">Culinária</option>
+                <option value="25">Resistência</option>
+                <option value="26">Existência</option>`;
+
+        atributoEscolhido.innerHTML = `<option value="0">Força</option>
+               <option value="1">Destreza</option>
+               <option value="2">Constituição</option>
+               <option value="3">Intelecto</option>
+               <option value="4">Carisma</option>`;
+    } else {
+        periciaSelector.innerHTML = `<option value="6">Imunidade</option>
+                <option value="7">Fôlego</option>
+                <option value="8">Furtividade</option>
+                <option value="9">Percepção</option>
+                <option value="10">Intuição</option>
+                <option value="11">Tecnologia</option>
+                <option value="12">Atletismo</option>
+                <option value="13">Adestramento</option>
+                <option value="14">Artes</option>
+                <option value="15">Lábia</option>
+                <option value="16">Intimidação</option>
+                <option value="17">Medicina</option>
+                <option value="18">Primeiros-Socorros</option>
+                <option value="19">Misticismo</option>
+                <option value="20" id="xp">Ritualismo</option>
+                <option value="21" id="en">Poder Divino</option>
+                <option value="22" id="so">Necromância</option>
+                <option value="23" id="ru">Poder Rúnico</option>
+                <option value="24" id="mp">Poder Mágico</option>
+                <option value="25" id="mi">Perversidade</option>
+                <option value="26" id="pr">Poder Primordial</option>
+                <option value="27" id="ex">Existência</option>
+                <option value="28">Corpo-a-Corpo</option>
+                <option value="29">Mira</option>
+                <option value="30">Reflexos</option>`;
+
+        atributoEscolhido.innerHTML = `<option value="0">Constituição</option>
+               <option value="1">Força</option>
+               <option value="2">Sanidade</option>
+               <option value="3">Destreza</option>
+               <option value="4">Intelecto</option>
+               <option value="5">Carisma</option>`;
+
+        if (periciasSecretas.includes("xp")) {
+            document.getElementById("xp").setAttribute("class","");
+        } else {
+            document.getElementById("xp").setAttribute("class","invisivel");;
+        }
+        if (periciasSecretas.includes("en")) {
+            document.getElementById("en").setAttribute("class","");
+        } else {
+            document.getElementById("en").setAttribute("class","invisivel");
+        }
+        if (periciasSecretas.includes("so")) {
+            document.getElementById("so").setAttribute("class","");
+        } else {
+            document.getElementById("so").setAttribute("class","invisivel");
+        }
+        if (periciasSecretas.includes("ru")) {
+            document.getElementById("ru").setAttribute("class","");
+        } else {
+            document.getElementById("ru").setAttribute("class","invisivel");
+        }
+        if (periciasSecretas.includes("mp")) {
+            document.getElementById("mp").setAttribute("class","");
+        } else {
+            document.getElementById("mp").setAttribute("class","invisivel");
+        }
+        if (periciasSecretas.includes("mi")) {
+            document.getElementById("mi").setAttribute("class","");
+        } else {
+            document.getElementById("mi").setAttribute("class","invisivel");
+        }
+        if (periciasSecretas.includes("pr")) {
+            document.getElementById("pr").setAttribute("class","");
+        } else {
+            document.getElementById("pr").setAttribute("class","invisivel");
+        }
+        if (periciasSecretas.includes("ex")) {
+            document.getElementById("ex").setAttribute("class","");
+        } else {
+            document.getElementById("ex").setAttribute("class","invisivel");
+        }
+
+    }
+
     verificarVantagens();
 }
 
@@ -897,6 +1188,7 @@ function trocarTema() {
 }
 
 function trocarModo() {
+    atualizarPerfil();
     let modo = document.getElementById("modos");
     let background = document.getElementById("fundo");
     let personagensSelector = document.getElementById("personagens-escolha");
@@ -930,13 +1222,13 @@ function trocarModo() {
             barrinhaLogica.setAttribute("class","valoresiniciais-c");
             valoresIniciais2Logica.setAttribute("class","valoresiniciais-c");
             resultadoInicialLogica.setAttribute("class","resultadoinicial-c");
-            if (tema == "sinfonia-3") {
+            if (tema == "sinfonia-3" || tema == "sinfonia-4") {
                 iconRoll.setAttribute("src","assets/rolliconsinfonia3.png");
                 iconAtributo.setAttribute("src","assets/atributoiconsinfonia3.png");
                 iconMapa.setAttribute("src","assets/mapaiconsinfonia3.png");
                 modo.setAttribute("class","invisivel");
                 botao.setAttribute("src","assets/sinfonia3dice.png");
-            } else if (tema == "cosmo") {
+            } else if (tema == "cosmo" || tema == "natal-infinito") {
                 iconRoll.setAttribute("src","assets/rolliconclaro.png");
                 iconAtributo.setAttribute("src","assets/atributoiconclaro.png");
                 iconMapa.setAttribute("src","assets/mapaiconclaro.png");
@@ -1000,13 +1292,13 @@ function trocarModo() {
             barrinhaLogica.setAttribute("class","valoresiniciais-n");
             valoresIniciais2Logica.setAttribute("class","valoresiniciais-n");
             resultadoInicialLogica.setAttribute("class","resultadoinicial-n");
-            if (tema == "sinfonia-3") {
+            if (tema == "sinfonia-3" || tema == "sinfonia-4") {
                 iconRoll.setAttribute("src","assets/rolliconsinfonia3.png");
                 iconAtributo.setAttribute("src","assets/atributoiconsinfonia3.png");
                 iconMapa.setAttribute("src","assets/mapaiconsinfonia3.png");
                 modo.setAttribute("class","invisivel");
                 botao.setAttribute("src","assets/sinfonia3dice.png");
-            } else if (tema == "cosmo") {
+            } else if (tema == "cosmo" || tema == "natal-infinito") {
                 iconRoll.setAttribute("src","assets/rollicon.png");
                 iconAtributo.setAttribute("src","assets/atributoicon.png");
                 iconMapa.setAttribute("src","assets/mapaicon.png");
@@ -1521,7 +1813,6 @@ function checarCodigo() {
 
             //personagem secreto 5
     if (codigo == cdg("SQZNEK")) {
-       document.getElementById(cdg("QKJKINEQ")).setAttribute("class","invisivel");
        document.getElementById("personagem-secreto-5").setAttribute("class","");
        document.getElementById("personagem-secreto-5").innerHTML = cdg("uTZT qKJKINEQ");
        if (codigo5descoberto == false) {
@@ -1567,10 +1858,8 @@ function checarCodigo() {
                     //personagem secreto 8
     if (codigo == cdg("KEUTEX")) {
        document.getElementById("apocalipse-plus").setAttribute("class","");
-       document.getElementById("personagem-secreto-8-1").setAttribute("class","");
-       document.getElementById("personagem-secreto-8-2").setAttribute("class","");
-       document.getElementById("personagem-secreto-8-1").innerHTML = cdg("jQUTEX");
-       document.getElementById("personagem-secreto-8-2").innerHTML = cdg("jQUTEX jTJ•");
+       document.getElementById("personagem-secreto-8").setAttribute("class","");;
+       document.getElementById("personagem-secreto-8").innerHTML = cdg("jQUTEX jTJ•");
        if (codigo8descoberto == false) {
         somCodigo(8);
         document.getElementById("codigo").value = "";
@@ -1648,15 +1937,17 @@ function checarCodigo() {
     }
 
     //harmonia
-    if (codigo == cdg("vqkuiztq")) {
-        harmonia = true;
-        atualizarPerfil();
-        document.getElementById("fundo").setAttribute("class","harmonia");
-       if (codigo14descoberto == false) {
-        somCodigo(14);
-        document.getElementById("codigo").value = "";
-        codigo14descoberto = true;
-       }
+    if (tema == "cosmo") {
+        if (codigo == cdg("vqkuiztq")) {
+            harmonia = true;
+            atualizarPerfil();
+            document.getElementById("fundo").setAttribute("class","harmonia");
+        if (codigo14descoberto == false) {
+            somCodigo(14);
+            document.getElementById("codigo").value = "";
+            codigo14descoberto = true;
+            }
+        }
     }
 
     //temas secretos do tormenta

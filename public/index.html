@@ -7,14 +7,25 @@
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.1/socket.io.js"></script>
-    <link id="estilo" rel="stylesheet" href="style-sinfonia-4.css">
+    <link id="estilo" rel="stylesheet" href="style-natal-infinito.css">
 </head>
 <body class="noturno" id="fundo">
     <header class="cabecalho">
         <span class="perso-e-codigo">
         <div class="personagem">
-            <img src="assets/CalebPerfil.png" alt="Ícone do Caleb" width="40%" id="perfil">
+            <img src="assets/ZadielPerfil.png" alt="Ícone do Caleb" width="40%" id="perfil">
         <select id="personagens-escolha" class="cabecalhos-n" onclick="atualizarPerfil()">
+            <optgroup label="Natal Infinito">
+            <option value="zadiel">Zadiel</option>
+            <option value="tamiel">Tamiel</option>
+            <option value="artrodea">Artrodea</option>
+            <option value="frosted">Frosted</option>
+            <option value="veneficus">Veneficus</option>
+            <option value="pignelson">Pignelson</option>
+            <option value="srwhuaity">Sr. Whuaity</option>
+            <option value="pontobelo">Pontóbelo</option>
+            <option value="vaelith">Vaelith</option>
+            </optgroup>
             <optgroup label="S!nfon!a 4">
             <option value="caleb">Caleb</option>
             <option value="kasyade">Kasyade</option>
@@ -46,8 +57,6 @@
             <option id="personagem-secreto-12-2" value="personagem-secreto-12-2" class="invisivel"></option>
             </optgroup>
             <optgroup label="Apocalipse">
-            <option value="zadiel">Zadiel</option>
-            <option id="artrodea" value="artrodea">Artrodea</option>
             <option id="personagem-secreto-5" class="invisivel" value="personagem-secreto-5"></option>
             <option value="shaka">Shaka</option>
             <option value="kyomi">Kyomi</option>
@@ -60,7 +69,6 @@
             <option id="personagem-secreto-6-3" class="invisivel" value="personagem-secreto-6-3"></option>
             <option id="personagem-secreto-6-4" class="invisivel" value="personagem-secreto-6-4"></option>
             <option id="personagem-secreto-7" class="invisivel" value="personagem-secreto-7"></option>
-            <option id="personagem-secreto-8-1" class="invisivel" value="personagem-secreto-8-1"></option>
             </optgroup>
             <optgroup label="Apocalipse+" id="apocalipse-plus" class="invisivel">
             <option id="personagem-secreto-2-1" class="invisivel" value="personagem-secreto-2-1"></option>
@@ -71,7 +79,7 @@
             <option id="personagem-secreto-2-6" class="invisivel" value="personagem-secreto-2-6"></option>
             <option id="personagem-secreto-3" class="invisivel" value="personagem-secreto-3"></option>
             <option id="personagem-secreto-4" class="invisivel" value="personagem-secreto-4"></option>
-            <option id="personagem-secreto-8-2" class="invisivel" value="personagem-secreto-8-2"></option>
+            <option id="personagem-secreto-8" class="invisivel" value="personagem-secreto-8"></option>
             </optgroup>
         </select>
         </div>
@@ -87,6 +95,7 @@
         </div>
         <div class="aparencia">
         <select id="tema-escolha" class="cabecalhos-n" onclick="trocarTema()">
+            <option value="natal-infinito" id="natal-infinito">Natal Infinito</option>
             <option value="sinfonia-4" id="sinfonia-4">S!nfon!a 4</option>
             <option value="cosmo" id="cosmo">Cosmo</option>
             <option value="sinfonia-3" id="sinfonia-3">S!nfon!a 3</option>
@@ -106,35 +115,39 @@
         <div class="testeroll__escolha">
             <input id="vantagens__pericia" class="prc_atr_n" type="number" min="-999" max="999" title="Vantagens">
             <select id="testeroll__pericia" class="prc_atr_n" onclick="verificarVantagensPericia()">
-                <option value="5">Sanidade</option>
                 <option value="6">Imunidade</option>
                 <option value="7">Fôlego</option>
-                <option value="8">Percepção</option>
-                <option value="9">Intuição</option>
-                <option value="10">Tecnologia</option>
-                <option value="11">Furtividade</option>
-                <option value="12">Acrobacia</option>
+                <option value="8">Furtividade</option>
+                <option value="9">Percepção</option>
+                <option value="10">Intuição</option>
+                <option value="11">Tecnologia</option>
+                <option value="12">Atletismo</option>
                 <option value="13">Adestramento</option>
-                <option value="14">Lábia</option>
-                <option value="15">Intimidação</option>
-                <option value="16">Medicina</option>
-                <option value="17">Primeiros-Socorros</option>
-                <option value="18">Misticismo</option>
-                <option value="19">Poder</option>
-                <option value="20">Corpo-a-Corpo</option>
-                <option value="21">Mira</option>
-                <option value="22">Reflexos</option>
-                <option value="23">Música</option>
-                <option value="24">Culinária</option>
-                <option value="25">Resistência</option>
-                <option value="26">Existência</option>
+                <option value="14">Artes</option>
+                <option value="15">Lábia</option>
+                <option value="16">Intimidação</option>
+                <option value="17">Medicina</option>
+                <option value="18">Primeiros-Socorros</option>
+                <option value="19">Misticismo</option>
+                <option value="20" id="xp">Ritualismo</option>
+                <option value="21" id="en">Poder Divino</option>
+                <option value="22" id="so">Necromância</option>
+                <option value="23" id="ru">Poder Rúnico</option>
+                <option value="24" id="mp">Poder Mágico</option>
+                <option value="25" id="mi">Perversidade</option>
+                <option value="26" id="pr">Poder Primordial</option>
+                <option value="27" id="ex">Existência</option>
+                <option value="28">Corpo-a-Corpo</option>
+                <option value="29">Mira</option>
+                <option value="30">Reflexos</option>
                </select>
            <select id="testeroll__atributo" class="prc_atr_n" onclick="verificarVantagensAtributo()">
-               <option value="0">Força</option>
-               <option value="1">Destreza</option>
-               <option value="2">Constituição</option>
-               <option value="3">Intelecto</option>
-               <option value="4">Carisma</option>
+               <option value="0">Constituição</option>
+               <option value="1">Força</option>
+               <option value="2">Sanidade</option>
+               <option value="3">Destreza</option>
+               <option value="4">Intelecto</option>
+               <option value="5">Carisma</option>
            </select>
            <input id="vantagens__atributo" class="prc_atr_n" type="number" min="-999" max="999" title="Vantagens">
        </div>
