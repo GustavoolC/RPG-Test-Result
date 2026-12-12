@@ -741,7 +741,7 @@ function atualizarPerfil() {
         entidade = false;
         old = false;
     } else if (perfilEscolha == "frosted") {
-        ficha = cdg("η∞∹☠η∹☠∞∹η∞∹☠∞∹✇∞∹✇∞∹✇☾∹✇∞∹η☾∹✇∞∹∞∹∞∹∞∹☾∹♫☾∹∞∹✇∞∹η☾∹η☾∹∞∹☾✇∹∞∹∞∹☾★∹∞∹☾✇∹∞∹☠η∹✇∞∹☠η").split(",");
+        ficha = cdg("η∞∹☠η∹☠∞∹η∞∹☠∞∹✇∞∹✇∞∹✇☾∹✇∞∹η☾∹✇∞∹∞∹∞∹∞∹☾∹♫☾∹∞∹✇∞∹η☾∹η☾∹∞∹♫∞∹∞∹∞∹η☾∹∞∹☭☀∹∞∹☠η∹✇∞∹☠η").split(",");
         vantagens = cdg("♫∹☀∹✇∹♫∹✇∹∞∹∞∹♫∹∞∹♫∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹∞∹♫∹♫∹∞∹∞∹∞∹∞∹♫∹∞∹∞∹∞∹☀∹∞∹✇").split(",");
         periciasSecretas = ["en","ru","mp","pr"];
         entidade = false;
